@@ -1,5 +1,6 @@
 import { generateReturnsArray } from "./src/investmentGoals";
 import { Chart } from "chart.js/auto";
+import { createTable } from "./src/table";
 
 const finalMoneyChart = document.getElementById("final-money-distribution");
 const progressionChart = document.getElementById("progression");
@@ -9,7 +10,35 @@ let doughnutChartReference = {};
 let progressionChartReference = {};
 // const calculateButton = document.getElementById("calculate-results");
 
-function formatCurrency(value) {
+const columnsArray = [
+  { columnLabel: "Mês", accessor: "month" },
+  {
+    columnLabel: "Total investido",
+    accessor: "investedAmount",
+    format: (numberInfo) => formatCurrencyToTable(numberInfo),
+  },
+  {
+    columnLabel: "Rendimento mensal",
+    accessor: "interestReturns",
+    format: (numberInfo) => formatCurrencyToTable(numberInfo),
+  },
+  {
+    columnLabel: "Rendimento total",
+    accessor: "totalInterestReturns",
+    format: (numberInfo) => formatCurrencyToTable(numberInfo),
+  },
+  {
+    columnLabel: "Quantia total",
+    accessor: "totalAmount",
+    format: (numberInfo) => formatCurrencyToTable(numberInfo),
+  },
+];
+
+function formatCurrencyToTable(value) {
+  return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function formatCurrencyToGraph(value) {
   return value.toFixed(2);
 }
 
@@ -47,8 +76,8 @@ function renderProgression(evt) {
     returnRatePeriod,
   );
 
+  // console.log(returnsArray[returnsArray.length - 1]);
   const finalInvestmentObject = returnsArray[returnsArray.length - 1];
-  console.log(returnsArray[returnsArray.length - 1]);
 
   doughnutChartReference = new Chart(finalMoneyChart, {
     type: "doughnut",
@@ -58,11 +87,11 @@ function renderProgression(evt) {
         {
           // label: "My First Dataset",
           data: [
-            formatCurrency(finalInvestmentObject.investedAmount),
-            formatCurrency(
+            formatCurrencyToGraph(finalInvestmentObject.investedAmount),
+            formatCurrencyToGraph(
               finalInvestmentObject.totalInterestReturns * (1 - taxRate / 100),
             ),
-            formatCurrency(
+            formatCurrencyToGraph(
               finalInvestmentObject.totalInterestReturns * (taxRate / 100),
             ),
           ],
@@ -86,14 +115,14 @@ function renderProgression(evt) {
           label: "Total investido",
           backgroundColor: "rgb(255, 99, 132)",
           data: returnsArray.map((investmentObject) =>
-            formatCurrency(investmentObject.investedAmount),
+            formatCurrencyToGraph(investmentObject.investedAmount),
           ),
         },
         {
           label: "Retorno do Investimento",
           backgroundColor: "rgb(54, 162, 235)",
           data: returnsArray.map((investmentObject) =>
-            formatCurrency(investmentObject.interestReturns),
+            formatCurrencyToGraph(investmentObject.interestReturns),
           ),
         },
       ],
@@ -110,6 +139,8 @@ function renderProgression(evt) {
       },
     },
   });
+
+  createTable(columnsArray, returnsArray, "results-table");
 }
 
 function isObjectEmpty(obj) {
@@ -178,6 +209,19 @@ for (const formElement of form) {
   }
 }
 
-// form.addEventListener("submit", renderProgression);
+const mainEl = document.querySelector("main");
+const carouselEl = document.getElementById("carousel");
+const nextButton = document.getElementById("slide-arrow-next");
+const previousButton = document.getElementById("slide-arrow-previous");
+
+nextButton.addEventListener("click", () => {
+  carouselEl.scrollLeft += mainEl.clientWidth;
+});
+
+previousButton.addEventListener("click", () => {
+  carouselEl.scrollLeft -= mainEl.clientWidth;
+});
+
+form.addEventListener("submit", renderProgression);
 // calculateButton.addEventListener("click", renderProgression);
 clearFormButton.addEventListener("click", clearForm);
