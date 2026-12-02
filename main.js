@@ -8,6 +8,9 @@ const form = document.getElementById("investment-form");
 const clearFormButton = document.getElementById("clear-form");
 let doughnutChartReference = {};
 let progressionChartReference = {};
+let thead = "";
+let tbody = "";
+
 // const calculateButton = document.getElementById("calculate-results");
 
 const columnsArray = [
@@ -49,6 +52,7 @@ function renderProgression(evt) {
   }
 
   resetCharts();
+  resetTable();
   // const startingAmount = Number(form["starting-amount"].value);
   const startingAmount = Number(
     document.getElementById("starting-amount").value.replace(",", "."),
@@ -141,6 +145,8 @@ function renderProgression(evt) {
   });
 
   createTable(columnsArray, returnsArray, "results-table");
+  thead = document.querySelector("thead");
+  tbody = document.querySelector("tbody");
 }
 
 function isObjectEmpty(obj) {
@@ -157,6 +163,13 @@ function resetCharts() {
   }
 }
 
+function resetTable() {
+  if (thead !== "" && tbody !== "") {
+    tbody.remove();
+    thead.remove();
+  }
+}
+
 function clearForm() {
   form["starting-amount"].value = "";
   form["additional-contribution"].value = "";
@@ -165,6 +178,7 @@ function clearForm() {
   form["tax-rate"].value = "";
 
   resetCharts();
+  resetTable();
 
   const errorInputContainers = document.querySelectorAll(".error");
 
