@@ -145,8 +145,8 @@ function renderProgression(evt) {
   });
 
   createTable(columnsArray, returnsArray, "results-table");
-  thead = document.querySelector("thead");
-  tbody = document.querySelector("tbody");
+  // thead = document.querySelector("thead");
+  // tbody = document.querySelector("tbody");
 }
 
 function isObjectEmpty(obj) {
@@ -164,10 +164,14 @@ function resetCharts() {
 }
 
 function resetTable() {
-  if (thead !== "" && tbody !== "") {
-    tbody.remove();
-    thead.remove();
-  }
+  // if (thead !== "" && tbody !== "") {
+  //   tbody.remove();
+  //   thead.remove();
+  //   thead = "";
+  //   tbody = "";
+  // }
+  // document.getElementById("results-table").innerHTML = "";
+  document.getElementById("results-table").replaceChildren();
 }
 
 function clearForm() {
